@@ -4,7 +4,7 @@ use anchor_lang::prelude::*;
 // #[cfg(test)]
 // mod tests;
 
-declare_id!("F4jZpgbtTb6RWNWq6v35fUeiAsRJMrDczVPv9U23yXjB");
+declare_id!("BNvLJmFQuPqqF7ZTSGv1qokTJFgL3yk18khequPNZmUP");
 
 #[program]
 pub mod voting {
