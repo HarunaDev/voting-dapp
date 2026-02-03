@@ -1,6 +1,6 @@
 {
   "name": "nextjs-anchor",
-  "description": "Next.js, Tailwind, @solana/react-hooks, Anchor vault program",
+  "description": "Next.js, Tailwind, @solana/react-hooks, Anchor voting application",
   "keywords": [
     "anchor",
     "kit",
