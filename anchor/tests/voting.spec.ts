@@ -5,6 +5,7 @@ import IDL from '../target/idl/voting.json';
 import { Voting } from '../target/types/voting'
 import { BankrunProvider, startAnchor } from 'anchor-bankrun';
 
+console.log("Typescript test file loaded")
 const votingAddress = new PublicKey('BNvLJmFQuPqqF7ZTSGv1qokTJFgL3yk18khequPNZmUP');
 
 describe('Voting', () => {
@@ -26,8 +27,13 @@ describe('Voting', () => {
             new anchor.BN(182124680)
         ).rpc();
 	
+        // get poll address
         const [pollAddress] = PublicKey.findProgramAddressSync(
             [new anchor.BN(1).toArrayLike(Buffer, 'le', 0)], votingAddress,
         )
+
+        const poll = await votingProgram.account.poll.fetch(pollAddress);
+
+        console.log(poll);
     });
 });

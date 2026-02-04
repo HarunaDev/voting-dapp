@@ -12,7 +12,8 @@
     "resolveJsonModule": true,
     "isolatedModules": true,
     "jsx": "react-jsx",
-    "types": ["mocha", "node"],
+    "types": ["mocha", "chai"],
+    "typeRoots": ["./node_modules/@types"],
     "incremental": true,
     "plugins": [
       {
