@@ -4,8 +4,11 @@
 resolution = true
 skip-lint = false
 
+[programs.localnet]
+voting = "BNvLJmFQuPqqF7ZTSGv1qokTJFgL3yk18khequPNZmUP"
+
 [programs.devnet]
-voting = "F4jZpgbtTb6RWNWq6v35fUeiAsRJMrDczVPv9U23yXjB"
+voting = "BNvLJmFQuPqqF7ZTSGv1qokTJFgL3yk18khequPNZmUP"
 
 [registry]
 url = "https://api.apr.dev"
@@ -14,5 +17,4 @@ url = "https://api.apr.dev"
 cluster = "devnet"
 wallet = "~/.config/solana/id.json"
 
-[scripts]
-test = "yarn run ts-mocha -p ./tsconfig.json -t 1000000 tests/**/*.ts"
+

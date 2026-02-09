@@ -1,39 +1,55 @@
-import * as anchor from '@coral-xyz/anchor';
-import { Program } from '@coral-xyz/anchor';
-import { Keypair, PublicKey } from '@solana/web3.js';
-import IDL from '../target/idl/voting.json';
-import { Voting } from '../target/types/voting'
-import { BankrunProvider, startAnchor } from 'anchor-bankrun';
+import * as anchor from "@coral-xyz/anchor";
+import { Program } from "@coral-xyz/anchor";
+import { PublicKey } from "@solana/web3.js";
+import { Voting } from "../target/types/voting";
+import { BankrunProvider, startAnchor } from "anchor-bankrun";
+import path from "path";
 
-console.log("Typescript test file loaded")
-const votingAddress = new PublicKey('BNvLJmFQuPqqF7ZTSGv1qokTJFgL3yk18khequPNZmUP');
+const votingAddress = new PublicKey(
+  "BNvLJmFQuPqqF7ZTSGv1qokTJFgL3yk18khequPNZmUP"
+);
 
-describe('Voting', () => {
-    it('Initialize Poll ', async () => {
-        const context = await startAnchor('', [{name: "voting", programId: votingAddress}], []);
-        const provider = new BankrunProvider(context);
+const IDL = require("../target/idl/voting.json");
 
-        // program object
-        const votingProgram = new Program<Voting>( 
-            IDL, 
-            votingAddress, 
-            provider
-        );
+describe("Voting (Bankrun)", () => {
+  it("initializes a poll", async () => {
+    const workspaceRoot = path.resolve(process.cwd(), "anchor");
 
-        await votingProgram.methods.initializePoll(
-            new anchor.BN(1),
-            "What is your favorite star wars movie? ",
-            new anchor.BN(0),
-            new anchor.BN(182124680)
-        ).rpc();
-	
-        // get poll address
-        const [pollAddress] = PublicKey.findProgramAddressSync(
-            [new anchor.BN(1).toArrayLike(Buffer, 'le', 0)], votingAddress,
-        )
+    const context = await startAnchor(
+      workspaceRoot,
+      [{ name: "voting", programId: votingAddress }],
+      []
+    );
 
-        const poll = await votingProgram.account.poll.fetch(pollAddress);
+    const provider = new BankrunProvider(context);
+    const program = new Program<Voting>(IDL, provider);
 
-        console.log(poll);
-    });
+    const pollId = new anchor.BN(1);
+
+    const [pollPda] = PublicKey.findProgramAddressSync(
+      [pollId.toArrayLike(Buffer, "le", 8)],
+      votingAddress
+    );
+
+    await program.methods
+      .initializePoll(
+        "What is your favorite star wars movie?",
+        pollId,
+        new anchor.BN(0),
+        new anchor.BN(182124680)
+      )
+      .accounts({
+        signer: provider.wallet.publicKey,
+        poll: pollPda,
+        systemProgram: anchor.web3.SystemProgram.programId,
+      })
+      .rpc();
+
+    const poll = await program.account.poll.fetch(pollPda);
+
+    // simple assertion
+    if (poll.pollId.toNumber() !== 1) {
+      throw new Error("Poll ID mismatch");
+    }
+  });
 });
