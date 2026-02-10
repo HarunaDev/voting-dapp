@@ -50,6 +50,26 @@ describe('Voting', () => {
             "A new hope",
             new anchor.BN(1),
         ).rpc();
+
+
+        // Empire strikes back candidate
+        const [empireAddress] = PublicKey.findProgramAddressSync(
+            [new anchor.BN(1).toArrayLike(Buffer, 'le', 8), Buffer.from("Empire strikes back")],
+            votingAddress,
+        );
+        const empireCandidate = await votingProgram.account.candidate.fetch(empireAddress);
+        console.log(empireCandidate)
+        expect(empireCandidate.candidateVotes.toNumber()).to.equal(0);
+
+        // A new hope candidate
+        const [hopeAddress] = PublicKey.findProgramAddressSync(
+            [new anchor.BN(1).toArrayLike(Buffer, 'le', 8), Buffer.from("A new hope")],
+            votingAddress,
+        );
+        const hopeCandidate = await votingProgram.account.candidate.fetch(hopeAddress);
+        console.log(hopeCandidate)
+        expect(hopeCandidate.candidateVotes.toNumber()).to.equal(0);
+
     });
     
     it("vote", async() => {
