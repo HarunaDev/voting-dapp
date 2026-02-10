@@ -73,6 +73,18 @@ describe('Voting', () => {
     });
     
     it("vote", async() => {
+        await votingProgram.methods
+        .vote(
+            "A new hope",
+            new anchor.BN(1)
+        ).rpc();
 
+        const [hopeAddress] = PublicKey.findProgramAddressSync(
+            [new anchor.BN(1).toArrayLike(Buffer, 'le', 8), Buffer.from("A new hope")],
+            votingAddress,
+        );
+        const hopeCandidate = await votingProgram.account.candidate.fetch(hopeAddress);
+        console.log(hopeCandidate)
+        expect(hopeCandidate.candidateVotes.toNumber()).to.equal(1);
     });
 })
