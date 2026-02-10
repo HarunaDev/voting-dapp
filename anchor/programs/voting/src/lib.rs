@@ -1,10 +1,11 @@
 use anchor_lang::prelude::*;
 // use anchor_lang::system_program::{transfer, Transfer};
 
-#[cfg(test)]
-mod tests;
+// #[cfg(test)]
+// mod tests;
 
-declare_id!("BNvLJmFQuPqqF7ZTSGv1qokTJFgL3yk18khequPNZmUP");
+// ("F4jZpgbtTb6RWNWq6v35fUeiAsRJMrDczVPv9U23yXjB");
+declare_id!("F4jZpgbtTb6RWNWq6v35fUeiAsRJMrDczVPv9U23yXjB");
 
 #[program]
 pub mod voting {
@@ -12,8 +13,8 @@ pub mod voting {
 
     pub fn initialize_poll(
         ctx: Context<InitializePoll>, 
-        description: String,
         poll_id: u64,
+        description: String,
         poll_start: u64,
         poll_end: u64
     ) -> Result<()> {
