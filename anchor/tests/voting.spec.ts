@@ -9,15 +9,21 @@ import { BankrunProvider, startAnchor } from 'anchor-bankrun';
 const IDL = require('../target/idl/voting.json');
 const votingAddress = new PublicKey("F4jZpgbtTb6RWNWq6v35fUeiAsRJMrDczVPv9U23yXjB")
 describe('Voting', () => {
-    it('Initialize Poll ', async () => {
-        const context = await startAnchor("", [{name: "voting", programId: votingAddress}], []);
-        const provider = new BankrunProvider(context);
 
-        const votingProgram = new Program<Voting>(
+    let context;
+    let provider;
+    let votingProgram: Program<Voting>;
+
+    before(async () => {
+        context = await startAnchor("", [{name: "voting", programId: votingAddress}], []);
+        provider = new BankrunProvider(context);
+        votingProgram = new Program<Voting>(
             IDL,
             provider,
         );
 
+    })
+    it('Initialize Poll ', async () => {
         await votingProgram.methods.initializePoll(
             new anchor.BN(1),
             "What is your favorite star wars movie",
@@ -33,6 +39,20 @@ describe('Voting', () => {
         expect(poll.pollId.toNumber()).to.equal(1);
         expect(poll.description).to.equal("What is your favorite star wars movie");
         expect(poll.pollStart.toNumber()).to.be.lessThan(poll.pollEnd.toNumber());
-
     })
+
+    it("initialize candidate", async() => {
+        await votingProgram.methods.initializeCandidate(
+            "Empire strikes back",
+            new anchor.BN(1),
+        ).rpc();
+        await votingProgram.methods.initializeCandidate(
+            "A new hope",
+            new anchor.BN(1),
+        ).rpc();
+    });
+    
+    it("vote", async() => {
+
+    });
 })
