@@ -1,7 +1,7 @@
 import * as anchor from '@coral-xyz/anchor';
 import { Program } from '@coral-xyz/anchor';
 import { Keypair, PublicKey } from '@solana/web3.js';
-
+import { expect } from "chai";
 import { Voting } from '../target/types/voting'
 import { BankrunProvider, startAnchor } from 'anchor-bankrun';
 
@@ -29,5 +29,10 @@ describe('Voting', () => {
 
         const poll = await votingProgram.account.poll.fetch(pollAddress);
         console.log(poll);
+
+        expect(poll.pollId.toNumber()).to.equal(1);
+        expect(poll.description).to.equal("What is your favorite star wars movie");
+        expect(poll.pollStart.toNumber()).to.be.lessThan(poll.pollEnd.toNumber());
+
     })
 })
