@@ -7,7 +7,7 @@ import { BankrunProvider, startAnchor } from 'anchor-bankrun';
 
 // eslint-disable-next-line @typescript-eslint/no-require-imports
 const IDL = require('../target/idl/voting.json');
-const votingAddress = new PublicKey("F4jZpgbtTb6RWNWq6v35fUeiAsRJMrDczVPv9U23yXjB")
+const votingAddress = new PublicKey("BNvLJmFQuPqqF7ZTSGv1qokTJFgL3yk18khequPNZmUP")
 describe('Voting', () => {
 
     let context;
