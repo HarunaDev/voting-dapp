@@ -15,12 +15,12 @@ describe('Voting', () => {
     let votingProgram: Program<Voting>;
 
     before(async () => {
-        context = await startAnchor("", [{name: "voting", programId: votingAddress}], []);
-        provider = new BankrunProvider(context);
-        votingProgram = new Program<Voting>(
-            IDL,
-            provider,
-        );
+        // context = await startAnchor("", [{name: "voting", programId: votingAddress}], []);
+        // provider = new BankrunProvider(context);
+        // votingProgram = new Program<Voting>(
+        //     IDL,
+        //     provider,
+        // );
 
     })
     it('Initialize Poll ', async () => {
