@@ -4,9 +4,6 @@
 resolution = true
 skip-lint = false
 
-[programs.devnet]
-voting = "F4jZpgbtTb6RWNWq6v35fUeiAsRJMrDczVPv9U23yXjB"
-
 [programs.localnet]
 voting = "F4jZpgbtTb6RWNWq6v35fUeiAsRJMrDczVPv9U23yXjB"
 
@@ -14,9 +11,11 @@ voting = "F4jZpgbtTb6RWNWq6v35fUeiAsRJMrDczVPv9U23yXjB"
 url = "https://api.apr.dev"
 
 [provider]
-cluster = "devnet"
+cluster = "localnet"
 wallet = "~/.config/solana/id.json"
 
 [scripts]
-test = "npx ts-mocha -p tsconfig.json tests/**/*.ts"
+test = "cd .. && npx vitest run anchor/tests"
 
+[test]
+startup_wait = 10000

@@ -26,6 +26,9 @@
     "anchor-build": "cd anchor && anchor build",
     "anchor-test": "cd anchor && anchor test --skip-deploy",
     "build": "next build",
+    "test": "cd anchor && vitest run",
+    "test:run": "vitest run",
+    "test:watch": "cd anchor && vitest --watch",
     "ci": "npm run build && npm run lint && npm run format:check",
     "codama:js": "codama run js",
     "dev": "next dev",
@@ -39,6 +42,7 @@
     "@solana/client": "^1.2.0",
     "@solana/kit": "^5.1.0",
     "@solana/react-hooks": "^1.1.5",
+    "@solana/web3.js": "^1.98.4",
     "anchor-bankrun": "^0.5.0",
     "next": "16.0.10",
     "react": "19.2.3",
@@ -58,10 +62,12 @@
     "codama": "^1.5.0",
     "eslint": "^9",
     "eslint-config-next": "16.0.10",
+    "litesvm": "^0.5.0",
     "mocha": "^11.7.5",
     "prettier": "^3.6.2",
     "tailwindcss": "^4",
     "ts-mocha": "^11.1.0",
-    "typescript": "^5"
+    "typescript": "^5",
+    "vitest": "^4.0.18"
   }
 }
