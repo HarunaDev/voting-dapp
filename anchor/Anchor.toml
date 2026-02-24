@@ -15,5 +15,7 @@ cluster = "localnet"
 wallet = "~/.config/solana/id.json"
 
 [scripts]
-test = "npx ts-mocha -p tsconfig.json tests/**/*.ts"
+test = "cd .. && npx vitest run anchor/tests"
 
+[test]
+startup_wait = 10000
