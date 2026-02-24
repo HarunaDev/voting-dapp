@@ -1,11 +1,7 @@
 use anchor_lang::prelude::*;
 // use anchor_lang::system_program::{transfer, Transfer};
 
-// #[cfg(test)]
-// mod tests;
-
-// ("F4jZpgbtTb6RWNWq6v35fUeiAsRJMrDczVPv9U23yXjB");
-declare_id!("BNvLJmFQuPqqF7ZTSGv1qokTJFgL3yk18khequPNZmUP");
+declare_id!("F4jZpgbtTb6RWNWq6v35fUeiAsRJMrDczVPv9U23yXjB");
 
 #[program]
 pub mod voting {

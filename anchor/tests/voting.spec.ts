@@ -1,5 +1,3 @@
-// tests/voting.spec.ts
-
 import { describe, it, expect, beforeEach } from 'vitest';
 import { LiteSVM } from 'litesvm';
 import {

@@ -5,7 +5,7 @@ resolution = true
 skip-lint = false
 
 [programs.localnet]
-voting = "BNvLJmFQuPqqF7ZTSGv1qokTJFgL3yk18khequPNZmUP"
+voting = "F4jZpgbtTb6RWNWq6v35fUeiAsRJMrDczVPv9U23yXjB"
 
 [registry]
 url = "https://api.apr.dev"
