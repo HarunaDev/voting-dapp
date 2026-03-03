@@ -19,7 +19,8 @@ const idl = JSON.parse(
 ) as Idl;
 
 // Your program ID from lib.rs
-const PROGRAM_ID = new PublicKey('F4jZpgbtTb6RWNWq6v35fUeiAsRJMrDczVPv9U23yXjB');
+const PROGRAM_ID = new PublicKey('A9Ry7LrZobMwvCcNpby3E1ftrfKeXe8EmSFhnwxpTwKH');
+// const PROGRAM_ID = new PublicKey('F4jZpgbtTb6RWNWq6v35fUeiAsRJMrDczVPv9U23yXjB');
 
 describe('Voting Program', () => {
   let svm: LiteSVM;

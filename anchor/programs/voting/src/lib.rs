@@ -1,7 +1,7 @@
 use anchor_lang::prelude::*;
 // use anchor_lang::system_program::{transfer, Transfer};
 
-declare_id!("F4jZpgbtTb6RWNWq6v35fUeiAsRJMrDczVPv9U23yXjB");
+declare_id!("A9Ry7LrZobMwvCcNpby3E1ftrfKeXe8EmSFhnwxpTwKH");
 
 #[program]
 pub mod voting {

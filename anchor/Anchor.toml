@@ -4,18 +4,15 @@
 resolution = true
 skip-lint = false
 
-[programs.localnet]
-voting = "F4jZpgbtTb6RWNWq6v35fUeiAsRJMrDczVPv9U23yXjB"
+[programs.devnet]
+voting = "A9Ry7LrZobMwvCcNpby3E1ftrfKeXe8EmSFhnwxpTwKH"
 
 [registry]
 url = "https://api.apr.dev"
 
 [provider]
-cluster = "localnet"
+cluster = "devnet"
 wallet = "~/.config/solana/id.json"
 
 [scripts]
 test = "cd .. && npx vitest run anchor/tests"
-
-[test]
-startup_wait = 10000
